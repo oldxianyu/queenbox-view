@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Queenbox_view — a View-Master, brought back to life</title>
+<meta name="description" content="Queenbox_view resurrects the old View-Master stereoscopic viewer as a web keepsake-box viewer. Upload old photos, view them as 3D scenes, add a note, flip through reels.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="masthead">
+  <p class="eyebrow">Kiroween 2026 &middot; Resurrection</p>
+  <h1>Queenbox<span>_view</span></h1>
+  <p class="tagline">The View-Master is dead. Long live the View-Master. Slide a reel in, open the box, and look again.</p>
+</header>
+
+<main>
+  <section class="box-wrap" aria-label="Keepsake box viewer">
+    <div class="box" id="box">
+      <div class="lid" id="lid">
+        <span class="lid-label">QUEENBOX</span>
+        <span class="lid-sub">EST. 1939 &middot; REEL VIEWER</span>
+      </div>
+      <div class="box-body">
+        <div class="stage" id="stage" aria-live="polite">
+          <div class="layer layer-back" id="layerBack" aria-hidden="true"></div>
+          <div class="layer layer-mid" id="layerMid"></div>
+          <div class="layer layer-front" aria-hidden="true">
+            <span class="dust d1"></span><span class="dust d2"></span><span class="dust d3"></span>
+            <span class="dust d4"></span><span class="dust d5"></span>
+          </div>
+          <div class="scene-caption" id="sceneCaption"></div>
+        </div>
+        <div class="controls">
+          <button id="prevBtn" type="button" aria-label="Previous reel">&larr; Prev reel</button>
+          <button id="toggleBtn" type="button">Close the box</button>
+          <button id="nextBtn" type="button" aria-label="Next reel">Next reel &rarr;</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="reels" aria-label="Reels">
+    <h2>Reels in this box</h2>
+    <p class="hint">Click a reel, use &larr; / &rarr; on your keyboard, or move your mouse over the viewer for a little depth. Your notes are saved in this browser only.</p>
+    <div class="reel-strip" id="reelStrip"></div>
+    <div class="upload-row">
+      <label class="upload-btn" for="fileInput">+ Add your own photo</label>
+      <input id="fileInput" type="file" accept="image/*" hidden>
+      <span class="upload-note">or drag &amp; drop a photo onto the viewer. Photos never leave your device.</span>
+    </div>
+  </section>
+
+  <section class="note-card" aria-label="Note for this scene">
+    <h2>Note for this scene</h2>
+    <p class="scene-title" id="noteSceneTitle"></p>
+    <textarea id="noteInput" rows="3" maxlength="500" placeholder="Write a short note for this scene — who was there, when it was, what it smelled like…"></textarea>
+    <div class="note-row">
+      <span class="saved" id="savedMsg" aria-live="polite"></span>
+      <button id="shareBtn" type="button">Copy link to this scene</button>
+    </div>
+    <p class="fineprint" id="shareMsg" aria-live="polite"></p>
+  </section>
+
+  <section class="about">
+    <h2>How it works</h2>
+    <ol>
+      <li><strong>Open the box.</strong> The lid lifts and the viewer lights up.</li>
+      <li><strong>Pick a reel.</strong> Three sample reels are built in, so it works with no upload at all.</li>
+      <li><strong>Look around.</strong> Moving your mouse shifts the scene layers at different speeds — a simple parallax depth effect, no AI, no backend.</li>
+      <li><strong>Write a note.</strong> Notes are stored in your browser's localStorage, one per scene.</li>
+      <li><strong>Share.</strong> The link opens the same scene number on another device. Uploaded photos stay on your device and are not shared by the link.</li>
+    </ol>
+    <p class="fineprint">Queenbox_view is a static web app: <code>index.html</code> + <code>style.css</code> + <code>app.js</code>. No build step, no server, no API keys, no tracking. Open <code>index.html</code> in a browser, or serve the folder with any static file server.</p>
+  </section>
+</main>
+
+<footer>
+  <p>Queenbox_view &middot; Kiroween 2026, Resurrection category &middot; Built with Kiro. MIT licensed.</p>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
